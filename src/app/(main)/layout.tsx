@@ -4,7 +4,6 @@ import HeaderTop from "../../components/HeaderTop";
 import HeaderMain from "../../components/HeaderMain";
 import { AppContextProvider } from "@/contexts/Appcontext";
 import "../globals.css";
-import ProtectedRoute from "@/components/ProtectRoute";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -30,11 +29,9 @@ export default function RootLayout({
 		<html lang="en">
 			<body className={`${geistSans.variable} ${geistMono.variable}`}>
 				<AppContextProvider>
-					<ProtectedRoute>
-						<HeaderTop />
-						<HeaderMain />
-						{children}
-					</ProtectedRoute>
+					<HeaderTop />
+					<HeaderMain />
+					{children}
 				</AppContextProvider>
 			</body>
 		</html>
